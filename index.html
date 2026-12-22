@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-page="home">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#dbd3ad">
+    <title>Pill Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="db.js" defer></script>
+    <script src="home.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Pill Tracker home">Pill Tracker</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <p id="storage-message" class="storage-message" role="status" aria-live="polite" hidden></p>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Your daily routine</p>
+        <h1 id="page-title">Pill tracker</h1>
+        <p class="intro-copy">Keep your pill schedule and dose history in one place.</p>
+        <button id="add-pill-button" class="button button-primary" type="button">Add New Pill</button>
+      </section>
+
+      <section id="pill-list" class="pill-list" aria-label="Tracked pills" hidden></section>
+
+      <section id="empty-state" class="panel empty-state" aria-labelledby="empty-title">
+        <div class="empty-mark" aria-hidden="true">+</div>
+        <h2 id="empty-title">Your list is ready</h2>
+        <p>You haven’t added any pills yet. Add one to start tracking its schedule.</p>
+      </section>
+
+      <aside class="history-preview" aria-labelledby="history-preview-title">
+        <div>
+          <p class="eyebrow">History page preview</p>
+          <h2 id="history-preview-title">View a sample history layout</h2>
+        </div>
+        <a class="text-link" href="history.html" target="_blank" rel="noopener">Open dosage history <span aria-hidden="true">↗</span></a>
+      </aside>
+    </main>
+
+    <dialog id="pill-dialog" class="pill-dialog" aria-labelledby="dialog-title">
+      <form id="pill-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Pill details</p>
+            <h2 id="dialog-title">Add a new pill</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close dialog">×</button>
+        </div>
+        <label for="pill-name">Name</label>
+        <input id="pill-name" name="name" type="text" autocomplete="off" maxlength="120" required>
+
+        <label for="pill-dosage">Dosage</label>
+        <input id="pill-dosage" name="dosage" type="text" autocomplete="off" maxlength="120" placeholder="For example, 2 tablets" required>
+
+        <label for="pill-interval">Hours between doses</label>
+        <input id="pill-interval" name="intervalHours" type="number" min="0.01" step="any" inputmode="decimal" required>
+        <p class="field-hint">Enter a number greater than zero. Fractions are allowed.</p>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Save pill</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dose-dialog" class="pill-dialog" aria-labelledby="dose-dialog-title">
+      <form id="dose-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Dose record</p>
+            <h2 id="dose-dialog-title">Record a dose</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dose-dialog aria-label="Close dialog">×</button>
+        </div>
+        <p id="dose-pill-name" class="dose-pill-name"></p>
+        <label for="dose-taken-at">Date and time taken</label>
+        <input id="dose-taken-at" name="takenAt" type="datetime-local" required>
+        <p class="field-hint">The current local time is filled in. You can change it before saving.</p>
+        <p id="dose-form-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close-dose-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Save dose</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer"><span>Private by design</span><span>Stored on this device</span></footer>
+  </body>
+</html>

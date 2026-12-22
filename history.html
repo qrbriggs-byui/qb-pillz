@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-page="history">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#dbd3ad">
+    <title>Dosage History | Pill Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="db.js" defer></script>
+    <script src="history.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Pill Tracker home">Pill Tracker</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="history.html" aria-current="page">History</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <p id="storage-message" class="storage-message" role="status" aria-live="polite" hidden></p>
+      <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to pills</a>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Dose records</p>
+        <h1 id="page-title">Dosage history</h1>
+        <p id="history-intro" class="intro-copy">Choose a pill from the home page to view its dose records.</p>
+      </section>
+
+      <section id="history-empty" class="panel empty-state history-empty" aria-labelledby="history-empty-title">
+        <div class="history-icon" aria-hidden="true">↻</div>
+        <h2 id="history-empty-title">Pill not found</h2>
+        <p id="history-empty-copy">Open a pill’s history from the home page to see its dose records.</p>
+        <a class="button button-secondary" href="index.html">Return to home</a>
+      </section>
+
+      <section id="pill-history" class="history-content" aria-label="Selected pill dosage history" hidden>
+        <article class="panel history-pill-summary">
+          <div>
+            <h2 id="history-pill-name"></h2>
+            <p id="history-pill-dosage" class="pill-dosage"></p>
+          </div>
+          <p id="history-pill-interval" class="pill-interval"></p>
+        </article>
+        <section class="history-records" aria-labelledby="records-heading">
+          <h2 id="records-heading">Recorded doses</h2>
+          <p id="no-dose-records" class="panel history-no-records" hidden>No doses have been recorded for this pill yet.</p>
+          <ol id="dose-record-list" class="dose-record-list" aria-label="Doses from newest to oldest"></ol>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="edit-dose-dialog" class="pill-dialog" aria-labelledby="edit-dose-title">
+      <form id="edit-dose-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Dose record</p>
+            <h2 id="edit-dose-title">Edit dose time</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-edit-dose aria-label="Close dialog">×</button>
+        </div>
+        <label for="edit-dose-time">Date and time taken</label>
+        <input id="edit-dose-time" name="takenAt" type="datetime-local" required>
+        <p id="edit-dose-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close-edit-dose>Cancel</button>
+          <button class="button button-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer"><span>Pill Tracker</span><span>Dosage history</span></footer>
+  </body>
+</html>

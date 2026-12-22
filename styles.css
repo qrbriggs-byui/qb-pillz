@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light;
+  --sand: #dbd3ad;
+  --rose: #e0607e;
+  --coral: #d36060;
+  --clay: #c2714f;
+  --peach: #f6c5af;
+  --ink: #352f2c;
+  --muted: #746a65;
+  --paper: #fffdf9;
+  --page: #f8f5ed;
+  --line: #e7dfd2;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1.5rem;
+  color: var(--ink);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 90% 0%, rgb(246 197 175 / 35%), transparent 32rem), var(--page);
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 4px; }
+
+.site-header {
+  width: min(100% - 2rem, 72rem);
+  min-height: 5rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgb(53 47 44 / 12%);
+}
+
+.brand { font-weight: 700; text-decoration: none; letter-spacing: -0.04em; }
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 3px; text-underline-offset: 0.45rem; }
+
+.page-shell { width: min(100% - 2rem, 64rem); margin: 0 auto; flex: 1; padding-block: clamp(2.5rem, 8vw, 5.5rem); }
+.intro { max-width: 48rem; margin-bottom: 2.5rem; }
+.eyebrow { margin: 0 0 0.65rem; color: var(--clay); font-size: 0.75em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1 { max-width: 12ch; margin-bottom: 0.75rem; font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.055em; }
+h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
+.intro-copy { max-width: 42rem; margin-bottom: 0; color: var(--muted); }
+.storage-message { margin: 0 0 1.5rem; padding: 0.85rem 1rem; border: 1px solid var(--coral); border-radius: 0.5rem; background: #fff0ed; color: #713b37; }
+
+.panel { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 1rem 3rem rgb(53 47 44 / 5%); }
+.empty-state { min-height: 15rem; padding: clamp(1.5rem, 5vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.empty-state p { margin-bottom: 0.5rem; color: var(--muted); }
+.empty-mark, .history-icon { width: 3rem; height: 3rem; margin-bottom: 1rem; display: grid; place-items: center; border-radius: 50%; background: var(--sand); color: var(--ink); font-size: 1.7rem; font-weight: 400; }
+.button-primary { background: var(--rose); color: #321e22; }
+.button-quiet { background: var(--sand); color: var(--ink); }
+.button-danger { background: #f5c1bd; color: #622d2b; }
+.intro > .button { margin-top: 1.5rem; }
+
+.pill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.pill-list[hidden], .empty-state[hidden] { display: none; }
+.pill-card { min-height: 12rem; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+.pill-card h2 { margin-bottom: 0.55rem; }
+.pill-card p { margin-bottom: 0.4rem; }
+.pill-dosage { color: var(--ink); }
+.pill-interval { color: var(--muted); font-size: 0.78em; }
+.dose-summary { margin-top: 1rem; padding: 0.75rem; border-radius: 0.55rem; background: #f8f5ed; }
+.dose-time, .next-dose { font-size: 0.72em; line-height: 1.4; }
+.next-dose { margin: 0; padding: 0.55rem 0.65rem; border-radius: 0.35rem; font-weight: 700; }
+.due-upcoming { background: #d9efdc; color: #244c2a; }
+.due-soon-overdue { background: #ffed9d; color: #594500; }
+.due-overdue { background: #f5c1bd; color: #622d2b; }
+.due-none { background: var(--sand); color: #4f4940; }
+.pill-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+.pill-card-actions .button { margin-top: 0; }
+.pill-card-actions .card-action-button { min-height: 2.5rem; padding-inline: 0.75rem; font-size: 0.72em; }
+.pill-card-actions .text-link { flex: 0 1 auto; margin-left: auto; font-size: 0.75em; }
+.dose-pill-name { margin-bottom: 0.25rem; color: var(--muted); }
+
+.pill-dialog { width: min(100% - 2rem, 34rem); max-height: min(90vh, 52rem); padding: clamp(1.25rem, 4vw, 2rem); overflow-y: auto; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); box-shadow: 0 1.5rem 5rem rgb(53 47 44 / 22%); }
+.pill-dialog::backdrop { background: rgb(53 47 44 / 58%); backdrop-filter: blur(3px); }
+.dialog-heading { margin-bottom: 1.5rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.dialog-heading h2 { margin-bottom: 0; }
+.icon-button { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--sand); color: var(--ink); font: inherit; line-height: 1; cursor: pointer; }
+.pill-dialog label { margin: 1rem 0 0.35rem; display: block; font-size: 0.78em; font-weight: 700; }
+.pill-dialog input { width: 100%; min-height: 3rem; padding: 0.6rem 0.75rem; border: 1px solid #b9afa3; border-radius: 0.45rem; background: white; color: var(--ink); font: inherit; font-size: 0.8em; }
+.pill-dialog input:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-color: transparent; }
+.pill-dialog input::placeholder { color: #81766f; }
+.field-hint { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.65em; }
+.form-error { margin: 1rem 0 0; padding: 0.7rem; border-radius: 0.4rem; background: #fff0ed; color: #713b37; font-size: 0.72em; }
+.dialog-actions { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem; }
+.dialog-actions .button { margin-top: 0; }
+.button:disabled { opacity: 0.65; cursor: wait; }
+
+.history-preview { margin-top: 1.5rem; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 0.75rem; background: var(--peach); }
+.history-preview h2 { margin-bottom: 0; }
+.history-preview .eyebrow { color: #714431; }
+.text-link { flex: 0 0 auto; color: #63372e; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.back-link { display: inline-block; margin-bottom: 1.75rem; color: #63372e; font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.history-empty { min-height: 19rem; background: linear-gradient(135deg, var(--paper), #fff8f3); }
+.history-content[hidden], .dose-record-list[hidden] { display: none; }
+.history-pill-summary { padding: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.history-pill-summary h2 { margin-bottom: 0.55rem; }
+.history-pill-summary p { margin-bottom: 0; }
+.history-records { margin-top: 2rem; }
+.history-records > h2 { margin-bottom: 1rem; }
+.dose-record-list { margin: 0; padding: 0; display: grid; gap: 0.75rem; list-style: none; }
+.dose-record { padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dose-record-details { display: grid; gap: 0.3rem; }
+.dose-record span { color: var(--muted); font-size: 0.75em; }
+.dose-record time { font-weight: 700; }
+.dose-record-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dose-record-actions .button { min-height: 2.5rem; margin-top: 0; padding-inline: 0.75rem; font-size: 0.7em; }
+.history-no-records { margin: 0; padding: 1.25rem; color: var(--muted); }
+.history-icon { background: var(--rose); color: white; }
+.button { min-height: 3rem; margin-top: 1rem; padding: 0.65rem 1rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0.5rem; font: inherit; font-size: 0.8em; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button-secondary { background: var(--clay); color: white; }
+.button:hover { filter: brightness(0.94); }
+.button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+.site-footer { width: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: 1.25rem; display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgb(53 47 44 / 12%); color: var(--muted); font-size: 0.7em; }
+
+@media (max-width: 600px) {
+  .site-header { min-height: 4rem; }
+  .site-header nav { gap: 0.75rem; }
+  .history-preview { align-items: flex-start; flex-direction: column; }
+  .history-pill-summary { align-items: flex-start; flex-direction: column; }
+  .text-link { flex: auto; }
+  .site-footer { flex-direction: column; gap: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel { animation: arrive 350ms ease-out both; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
+}
