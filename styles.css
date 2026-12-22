@@ -101,9 +101,6 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .dialog-actions .button { margin-top: 0; }
 .button:disabled { opacity: 0.65; cursor: wait; }
 
-.history-preview { margin-top: 1.5rem; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 0.75rem; background: var(--peach); }
-.history-preview h2 { margin-bottom: 0; }
-.history-preview .eyebrow { color: #714431; }
 .text-link { flex: 0 0 auto; color: #63372e; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .back-link { display: inline-block; margin-bottom: 1.75rem; color: #63372e; font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .history-empty { min-height: 19rem; background: linear-gradient(135deg, var(--paper), #fff8f3); }
@@ -132,7 +129,6 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 @media (max-width: 600px) {
   .site-header { min-height: 4rem; }
   .site-header nav { gap: 0.75rem; }
-  .history-preview { align-items: flex-start; flex-direction: column; }
   .history-pill-summary { align-items: flex-start; flex-direction: column; }
   .text-link { flex: auto; }
   .site-footer { flex-direction: column; gap: 0.35rem; }
