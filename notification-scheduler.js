@@ -77,7 +77,13 @@
           body: 'It is time to take this dose.',
           icon: new URL('./icons/pill.svg', registration.scope).href,
           tag: `pill-dose-${eventKey}`,
-          renotify: false
+          renotify: false,
+          actions: [{ action: 'open-tracker', title: 'Open tracker' }],
+          data: {
+            url: new URL('./index.html', registration.scope).href,
+            pillId: pill.id,
+            dueAt
+          }
         });
         report(`Reminder sent for ${pill.name}.`);
       } catch (error) {

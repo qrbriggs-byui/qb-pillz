@@ -25,6 +25,29 @@ self.addEventListener('install', (event) => {
   })());
 });
 
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const homeUrl = new URL('./index.html', self.registration.scope);
+  const targetUrl = event.notification.data?.url || homeUrl.href;
+
+  event.waitUntil((async () => {
+    const appClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const scopeUrl = new URL(self.registration.scope);
+    const existingApp = appClients.find((client) => {
+      const clientUrl = new URL(client.url);
+      return clientUrl.origin === scopeUrl.origin && clientUrl.pathname.startsWith(scopeUrl.pathname);
+    });
+
+    if (existingApp) {
+      await existingApp.navigate(targetUrl);
+      await existingApp.focus();
+      return;
+    }
+
+    await self.clients.openWindow(targetUrl);
+  })());
+});
+
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const cacheNames = await caches.keys();
