@@ -6,6 +6,7 @@ const APP_ASSETS = [
   './history.html',
   './styles.css',
   './db.js',
+  './notification-utils.js',
   './home.js',
   './history.js',
   './pwa.js',

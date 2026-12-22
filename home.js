@@ -30,10 +30,6 @@ function toLocalInputValue(date) {
   return localDate.toISOString().slice(0, 16);
 }
 
-function latestDose(doses) {
-  return doses.reduce((latest, dose) => !latest || dose.takenAt > latest.takenAt ? dose : latest, null);
-}
-
 function dueState(nextDueAt, now = Date.now()) {
   const difference = nextDueAt - now;
   if (difference >= 0) return { className: 'due-upcoming', label: 'Not yet due' };
@@ -63,19 +59,25 @@ function renderPills(pills, dosesByPill) {
     details.append(name, dosage, interval);
 
     const doses = dosesByPill.get(pill.id) || [];
-    const latest = latestDose(doses);
+    const dueInfo = PillNotifications.getDueInfo(pill, doses);
     const doseSummary = document.createElement('div');
     doseSummary.className = 'dose-summary';
-    if (latest) {
+    if (dueInfo?.latestDose) {
       const lastDose = document.createElement('p');
       lastDose.className = 'dose-time';
-      lastDose.textContent = `Last taken: ${formatLocalDateTime(latest.takenAt)}`;
-      const nextDueAt = latest.takenAt + Number(pill.intervalHours) * 60 * 60 * 1000;
-      const state = dueState(nextDueAt);
-      const nextDose = document.createElement('p');
-      nextDose.className = `next-dose ${state.className}`;
-      nextDose.textContent = `Next due: ${formatLocalDateTime(nextDueAt)} · ${state.label}`;
-      doseSummary.append(lastDose, nextDose);
+      lastDose.textContent = `Last taken: ${formatLocalDateTime(dueInfo.latestDose.takenAt)}`;
+      if (dueInfo.dueAt !== null) {
+        const state = dueState(dueInfo.dueAt);
+        const nextDose = document.createElement('p');
+        nextDose.className = `next-dose ${state.className}`;
+        nextDose.textContent = `Next due: ${formatLocalDateTime(dueInfo.dueAt)} · ${state.label}`;
+        doseSummary.append(lastDose, nextDose);
+      } else {
+        const noDue = document.createElement('p');
+        noDue.className = 'next-dose due-none';
+        noDue.textContent = 'Next dose: unavailable';
+        doseSummary.append(lastDose, noDue);
+      }
     } else {
       const noDose = document.createElement('p');
       noDose.className = 'dose-time';

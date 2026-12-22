@@ -110,6 +110,25 @@
       await transact([PILL_STORE], 'readwrite', (tx) => tx.objectStore(PILL_STORE).put({ ...pill }));
       return pill;
     },
+    setPillLastNotifiedDueAt(pillId, dueAt) {
+      if (dueAt !== null && !Number.isFinite(dueAt)) {
+        return Promise.reject(storageError('The notified due time must be a timestamp or null.'));
+      }
+      return transact([PILL_STORE], 'readwrite', (tx) => {
+        const store = tx.objectStore(PILL_STORE);
+        const request = store.get(pillId);
+        request.onsuccess = () => {
+          const pill = request.result;
+          if (!pill) {
+            tx.abort();
+            return;
+          }
+          if (dueAt === null) delete pill.lastNotifiedDueAt;
+          else pill.lastNotifiedDueAt = dueAt;
+          store.put(pill);
+        };
+      });
+    },
     deletePill(id) {
       return transact([PILL_STORE], 'readwrite', (tx) => tx.objectStore(PILL_STORE).delete(id));
     },
