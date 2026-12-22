@@ -57,6 +57,11 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .intro-copy { max-width: 42rem; margin-bottom: 0; color: var(--muted); }
 .storage-message { margin: 0 0 1.5rem; padding: 0.85rem 1rem; border: 1px solid var(--coral); border-radius: 0.5rem; background: #fff0ed; color: #713b37; }
 
+.notification-settings { margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.notification-settings h2 { margin-bottom: 0.35rem; }
+.notification-settings p { margin-bottom: 0; color: var(--muted); font-size: 0.7em; }
+.notification-settings .button { flex: 0 0 auto; margin-top: 0; }
+
 .panel { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 1rem 3rem rgb(53 47 44 / 5%); }
 .empty-state { min-height: 15rem; padding: clamp(1.5rem, 5vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .empty-state p { margin-bottom: 0.5rem; color: var(--muted); }
@@ -99,7 +104,8 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .form-error { margin: 1rem 0 0; padding: 0.7rem; border-radius: 0.4rem; background: #fff0ed; color: #713b37; font-size: 0.72em; }
 .dialog-actions { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem; }
 .dialog-actions .button { margin-top: 0; }
-.button:disabled { opacity: 0.65; cursor: wait; }
+.button:disabled { opacity: 0.62; cursor: not-allowed; }
+.dialog-actions .button:disabled { cursor: wait; }
 
 .text-link { flex: 0 0 auto; color: #63372e; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .back-link { display: inline-block; margin-bottom: 1.75rem; color: #63372e; font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -129,6 +135,7 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 @media (max-width: 600px) {
   .site-header { min-height: 4rem; }
   .site-header nav { gap: 0.75rem; }
+  .notification-settings { align-items: flex-start; flex-direction: column; }
   .history-pill-summary { align-items: flex-start; flex-direction: column; }
   .text-link { flex: auto; }
   .site-footer { flex-direction: column; gap: 0.35rem; }

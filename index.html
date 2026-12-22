@@ -35,6 +35,14 @@
         <button id="add-pill-button" class="button button-primary" type="button">Add New Pill</button>
       </section>
 
+      <section class="notification-settings panel" aria-labelledby="notification-settings-title">
+        <div class="notification-settings-copy">
+          <h2 id="notification-settings-title">Due reminders</h2>
+          <p id="notification-settings-status" role="status" aria-live="polite">Checking notification support…</p>
+        </div>
+        <button id="notification-toggle" class="button button-quiet" type="button" disabled>Enable notifications</button>
+      </section>
+
       <section id="pill-list" class="pill-list" aria-label="Tracked pills" hidden></section>
 
       <section id="empty-state" class="panel empty-state" aria-labelledby="empty-title">

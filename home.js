@@ -10,7 +10,10 @@ const doseForm = document.querySelector('#dose-form');
 const doseTimeInput = document.querySelector('#dose-taken-at');
 const dosePillName = document.querySelector('#dose-pill-name');
 const doseFormError = document.querySelector('#dose-form-error');
+const notificationToggle = document.querySelector('#notification-toggle');
+const notificationStatus = document.querySelector('#notification-settings-status');
 let selectedPillForDose;
+const notificationSettingKey = 'pill-tracker-notifications-enabled';
 let selectedPillForEdit;
 
 const dateTimeFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
@@ -19,6 +22,62 @@ function showStorageError(error) {
   storageMessage.textContent = error.message;
   storageMessage.hidden = false;
   document.documentElement.dataset.storage = 'unavailable';
+}
+
+function notificationsEnabled() {
+  try {
+    return localStorage.getItem(notificationSettingKey) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function storeNotificationsEnabled(enabled) {
+  try {
+    localStorage.setItem(notificationSettingKey, String(enabled));
+    return true;
+  } catch {
+    notificationStatus.textContent = 'The notification setting could not be saved on this device.';
+    notificationToggle.disabled = false;
+    return false;
+  }
+}
+
+function renderNotificationSettings(message) {
+  const enabled = notificationsEnabled();
+  const supported = 'Notification' in window && 'serviceWorker' in navigator;
+  if (!supported) {
+    notificationToggle.disabled = true;
+    notificationToggle.textContent = 'Notifications unavailable';
+    notificationStatus.textContent = 'This browser does not support system notifications for the app.';
+    return;
+  }
+  if (!window.isSecureContext) {
+    notificationToggle.disabled = true;
+    notificationToggle.textContent = 'Notifications unavailable';
+    notificationStatus.textContent = 'System notifications require the secure HTTPS app.';
+    return;
+  }
+
+  const permission = Notification.permission;
+  if (permission === 'denied') {
+    notificationToggle.disabled = !enabled;
+    notificationToggle.textContent = enabled ? 'Disable notifications' : 'Notifications blocked';
+    notificationStatus.textContent = message || 'Notifications are blocked in browser settings. You can still see due times in the app.';
+    return;
+  }
+
+  notificationToggle.disabled = false;
+  notificationToggle.textContent = enabled && permission === 'granted' ? 'Disable notifications' : 'Enable notifications';
+  if (message) {
+    notificationStatus.textContent = message;
+  } else if (enabled && permission === 'granted') {
+    notificationStatus.textContent = 'Notifications are enabled. Due reminders will be sent when the reminder scheduler is implemented.';
+  } else if (permission === 'granted') {
+    notificationStatus.textContent = 'Browser permission is granted, but reminders are turned off in this app.';
+  } else {
+    notificationStatus.textContent = 'Permission has not been requested. Reminders are off until you choose to enable them.';
+  }
 }
 
 function formatLocalDateTime(timestamp) {
@@ -150,6 +209,40 @@ addPillButton.addEventListener('click', () => {
   pillDialog.showModal();
   pillForm.elements.name.focus();
 });
+
+notificationToggle.addEventListener('click', async () => {
+  if (notificationsEnabled()) {
+    if (storeNotificationsEnabled(false)) renderNotificationSettings('Notifications are turned off. Due times remain visible in the app.');
+    return;
+  }
+
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !window.isSecureContext) {
+    renderNotificationSettings();
+    return;
+  }
+
+  notificationToggle.disabled = true;
+  let permission = Notification.permission;
+  try {
+    // This call stays in the user click flow so the browser can show its permission prompt.
+    if (permission === 'default') permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      renderNotificationSettings(permission === 'denied'
+        ? 'Notifications were blocked. Change this site’s permission in browser settings to enable them.'
+        : 'No permission was granted. Notifications remain off.');
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.ready;
+    if (!registration.active) throw new Error('The service worker is not active yet. Reload the app and try again.');
+    if (!storeNotificationsEnabled(true)) return;
+    renderNotificationSettings();
+  } catch (error) {
+    renderNotificationSettings(`Notifications could not be enabled: ${error.message}`);
+  }
+});
+
+renderNotificationSettings();
 
 document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => pillDialog.close()));
 pillDialog.addEventListener('click', (event) => { if (event.target === pillDialog) pillDialog.close(); });
