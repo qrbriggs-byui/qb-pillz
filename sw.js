@@ -10,7 +10,8 @@ const APP_ASSETS = [
   './history.js',
   './pwa.js',
   './manifest.webmanifest',
-  './icons/pill.svg'
+  './icons/pill.svg',
+  './favicon.ico'
 ];
 
 self.addEventListener('install', (event) => {
