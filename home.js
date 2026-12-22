@@ -35,6 +35,7 @@ function notificationsEnabled() {
 function storeNotificationsEnabled(enabled) {
   try {
     localStorage.setItem(notificationSettingKey, String(enabled));
+    window.dispatchEvent(new Event('pill-notification-setting-change'));
     return true;
   } catch {
     notificationStatus.textContent = 'The notification setting could not be saved on this device.';
@@ -198,6 +199,7 @@ async function refreshPills() {
   }
   renderPills(pills, dosesByPill);
   document.documentElement.dataset.storage = 'ready';
+  PillNotificationScheduler.refresh();
 }
 
 addPillButton.addEventListener('click', () => {
@@ -243,6 +245,9 @@ notificationToggle.addEventListener('click', async () => {
 });
 
 renderNotificationSettings();
+window.addEventListener('pill-notification-status', (event) => {
+  notificationStatus.textContent = event.detail.message;
+});
 
 document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => pillDialog.close()));
 pillDialog.addEventListener('click', (event) => { if (event.target === pillDialog) pillDialog.close(); });
@@ -349,4 +354,5 @@ doseForm.addEventListener('submit', async (event) => {
 });
 
 refreshPills().catch(showStorageError);
+PillNotificationScheduler.start();
 window.addEventListener('focus', () => refreshPills().catch(showStorageError));

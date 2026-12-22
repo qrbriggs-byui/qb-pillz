@@ -129,6 +129,46 @@
         };
       });
     },
+    claimPillNotification(pillId, dueAt) {
+      if (!Number.isFinite(dueAt)) return Promise.reject(storageError('A valid due timestamp is required to claim a reminder.'));
+      return openDatabase().then((database) => new Promise((resolve, reject) => {
+        let transaction;
+        let claimed = false;
+        try {
+          transaction = database.transaction([PILL_STORE], 'readwrite');
+          const store = transaction.objectStore(PILL_STORE);
+          const request = store.get(pillId);
+          request.onsuccess = () => {
+            const pill = request.result;
+            if (!pill) {
+              transaction.abort();
+              return;
+            }
+            if (pill.lastNotifiedDueAt === dueAt) return;
+            pill.lastNotifiedDueAt = dueAt;
+            store.put(pill);
+            claimed = true;
+          };
+          transaction.oncomplete = () => resolve(claimed);
+          transaction.onerror = () => reject(storageError('The notification reminder could not be recorded.', transaction.error));
+          transaction.onabort = () => reject(storageError('The notification reminder could not be recorded.', transaction.error));
+        } catch (error) {
+          reject(storageError('The notification reminder could not be recorded.', error));
+        }
+      }));
+    },
+    releasePillNotificationClaim(pillId, dueAt) {
+      return transact([PILL_STORE], 'readwrite', (tx) => {
+        const store = tx.objectStore(PILL_STORE);
+        const request = store.get(pillId);
+        request.onsuccess = () => {
+          const pill = request.result;
+          if (!pill || pill.lastNotifiedDueAt !== dueAt) return;
+          delete pill.lastNotifiedDueAt;
+          store.put(pill);
+        };
+      });
+    },
     deletePill(id) {
       return transact([PILL_STORE], 'readwrite', (tx) => tx.objectStore(PILL_STORE).delete(id));
     },
