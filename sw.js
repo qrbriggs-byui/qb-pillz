@@ -1,0 +1,66 @@
+const CACHE_PREFIX = 'pill-tracker-shell-';
+const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const APP_ASSETS = [
+  './',
+  './index.html',
+  './history.html',
+  './styles.css',
+  './db.js',
+  './home.js',
+  './history.js',
+  './pwa.js',
+  './manifest.webmanifest',
+  './icons/pill.svg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const scopeUrl = new URL(self.registration.scope);
+    await Promise.all(APP_ASSETS.map((asset) => cache.add(new URL(asset, scopeUrl))));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const cacheNames = await caches.keys();
+    await Promise.all(cacheNames
+      .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+      .map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  if (event.request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(event.request, response.clone());
+        }
+        return response;
+      } catch {
+        const cache = await caches.open(CACHE_NAME);
+        const cachedPage = await cache.match(event.request, { ignoreSearch: true });
+        if (cachedPage) return cachedPage;
+        return cache.match(new URL('./index.html', self.registration.scope));
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cachedAsset = await cache.match(event.request);
+    if (cachedAsset) return cachedAsset;
+    const response = await fetch(event.request);
+    if (response.ok) await cache.put(event.request, response.clone());
+    return response;
+  })());
+});
