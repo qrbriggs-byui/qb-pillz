@@ -116,7 +116,7 @@ list.addEventListener('click', async (event) => {
     if (window.confirm('Delete this dose record? The next dose time will be recalculated from the latest remaining dose.')) {
       await PillTrackerDB.deleteDose(dose.id);
       await loadHistory();
-      PillNotificationScheduler.refresh();
+      await PillNotificationScheduler.refresh();
     }
   } catch (error) {
     showStorageError(error);
@@ -141,7 +141,7 @@ editForm.addEventListener('submit', async (event) => {
   try {
     await PillTrackerDB.updateDose({ ...selectedDose, takenAt });
     await loadHistory();
-    PillNotificationScheduler.refresh();
+    await PillNotificationScheduler.refresh();
     editDialog.close();
     selectedDose = null;
   } catch (error) {

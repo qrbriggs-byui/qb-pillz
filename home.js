@@ -199,7 +199,7 @@ async function refreshPills() {
   }
   renderPills(pills, dosesByPill);
   document.documentElement.dataset.storage = 'ready';
-  PillNotificationScheduler.refresh();
+  await PillNotificationScheduler.refresh();
 }
 
 addPillButton.addEventListener('click', () => {
