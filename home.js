@@ -108,6 +108,8 @@ function renderPills(pills, dosesByPill) {
     const card = document.createElement('article');
     card.className = 'panel pill-card';
 
+    const header = document.createElement('div');
+    header.className = 'pill-card-header';
     const details = document.createElement('div');
     details.className = 'pill-card-details';
     const name = document.createElement('h2');
@@ -119,6 +121,24 @@ function renderPills(pills, dosesByPill) {
     interval.className = 'pill-interval';
     interval.textContent = `${pill.intervalHours} ${Number(pill.intervalHours) === 1 ? 'hour' : 'hours'} between doses`;
     details.append(name, dosage, interval);
+    const editButton = document.createElement('button');
+    editButton.className = 'pill-card-edit';
+    editButton.type = 'button';
+    editButton.innerHTML = '<span aria-hidden="true"> ✎ </span>';
+    editButton.dataset.pillAction = 'edit';
+    editButton.dataset.pillId = pill.id;
+    const headerActions = document.createElement('div');
+    headerActions.className = 'pill-card-header-actions';
+    headerActions.append(editButton);
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'pill-card-delete';
+    deleteButton.type = 'button';
+    deleteButton.innerHTML = '<span aria-hidden="true"> &#10060; </span>';
+    deleteButton.dataset.pillAction = 'delete';
+    deleteButton.dataset.pillId = pill.id;
+    deleteButton.dataset.pillName = pill.name;
+    headerActions.append(deleteButton);
+    header.append(details, headerActions);
 
     const doses = dosesByPill.get(pill.id) || [];
     const dueInfo = PillNotifications.getDueInfo(pill, doses);
@@ -132,8 +152,11 @@ function renderPills(pills, dosesByPill) {
         const state = dueState(dueInfo.dueAt);
         const nextDose = document.createElement('p');
         nextDose.className = `next-dose ${state.className}`;
-        nextDose.textContent = `Next due: ${formatLocalDateTime(dueInfo.dueAt)} · ${state.label}`;
-        doseSummary.append(lastDose, nextDose);
+        nextDose.textContent = `${formatLocalDateTime(dueInfo.dueAt)} · ${state.label}`;
+        const nextLabel = document.createElement('span');
+        nextLabel.className = 'next-dose-label';
+        nextLabel.textContent = 'Next dose';
+        doseSummary.append(nextLabel, nextDose, lastDose);
       } else {
         const noDue = document.createElement('p');
         noDue.className = 'next-dose due-none';
@@ -156,34 +179,17 @@ function renderPills(pills, dosesByPill) {
     const recordButton = document.createElement('button');
     recordButton.className = 'button button-primary record-dose-button';
     recordButton.type = 'button';
-    recordButton.textContent = 'Record dose';
+    recordButton.innerHTML = '<span aria-hidden="true"> + </span><span>Record dose</span>';
     recordButton.dataset.pillId = pill.id;
     recordButton.dataset.pillName = pill.name;
     actions.append(recordButton);
 
-    const editButton = document.createElement('button');
-    editButton.className = 'button button-quiet card-action-button';
-    editButton.type = 'button';
-    editButton.textContent = 'Edit';
-    editButton.dataset.pillAction = 'edit';
-    editButton.dataset.pillId = pill.id;
-    actions.append(editButton);
-
-    const deleteButton = document.createElement('button');
-    deleteButton.className = 'button button-danger card-action-button';
-    deleteButton.type = 'button';
-    deleteButton.textContent = 'Delete';
-    deleteButton.dataset.pillAction = 'delete';
-    deleteButton.dataset.pillId = pill.id;
-    deleteButton.dataset.pillName = pill.name;
-    actions.append(deleteButton);
-
     const historyLink = document.createElement('a');
-    historyLink.className = 'text-link';
+    historyLink.className = 'button button-secondary history-button';
     historyLink.href = `history.html?pillId=${encodeURIComponent(pill.id)}`;
-    historyLink.textContent = 'View dosage history ↗';
+    historyLink.innerHTML = '<span aria-hidden="true"> ◷ </span><span>Dose history</span>';
     actions.append(historyLink);
-    card.append(details, actions);
+    card.append(header, doseSummary, actions);
     pillList.append(card);
   }
 }
