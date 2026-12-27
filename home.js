@@ -1,5 +1,6 @@
 const storageMessage = document.querySelector('#storage-message');
 const addPillButton = document.querySelector('#add-pill-button');
+const emptyAddPillButton = document.querySelector('#empty-add-pill-button');
 const pillDialog = document.querySelector('#pill-dialog');
 const pillForm = document.querySelector('#pill-form');
 const formError = document.querySelector('#form-error');
@@ -101,6 +102,7 @@ function renderPills(pills, dosesByPill) {
   pillList.replaceChildren();
   emptyState.hidden = pills.length > 0;
   pillList.hidden = pills.length === 0;
+  addPillButton.hidden = pills.length === 0;
 
   for (const pill of pills) {
     const card = document.createElement('article');
@@ -179,8 +181,6 @@ function renderPills(pills, dosesByPill) {
     const historyLink = document.createElement('a');
     historyLink.className = 'text-link';
     historyLink.href = `history.html?pillId=${encodeURIComponent(pill.id)}`;
-    historyLink.target = '_blank';
-    historyLink.rel = 'noopener';
     historyLink.textContent = 'View dosage history ↗';
     actions.append(historyLink);
     card.append(details, actions);
@@ -211,6 +211,8 @@ addPillButton.addEventListener('click', () => {
   pillDialog.showModal();
   pillForm.elements.name.focus();
 });
+
+emptyAddPillButton.addEventListener('click', () => addPillButton.click());
 
 notificationToggle.addEventListener('click', async () => {
   if (notificationsEnabled()) {

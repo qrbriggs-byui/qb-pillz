@@ -11,7 +11,7 @@
   --page: #f8f5ed;
   --line: #e7dfd2;
   font-family: Roboto, Arial, sans-serif;
-  font-size: 1.5rem;
+  font-size: 1rem;
   color: var(--ink);
   background: var(--page);
   font-synthesis: none;
@@ -44,7 +44,9 @@ a:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-r
 }
 
 .brand { font-weight: 700; text-decoration: none; letter-spacing: -0.04em; }
+.brand { font-size: 1.2rem; }
 .site-header nav { display: flex; gap: 1.25rem; }
+.site-header nav a { min-height: 2.75rem; padding: 0.5rem 0.25rem; display: inline-flex; align-items: center; font-size: 1rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 3px; text-underline-offset: 0.45rem; }
 
@@ -55,6 +57,7 @@ h1, h2, p { margin-top: 0; }
 h1 { max-width: 12ch; margin-bottom: 0.75rem; font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.055em; }
 h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .intro-copy { max-width: 42rem; margin-bottom: 0; color: var(--muted); }
+.intro-copy, .empty-state p { font-size: 1.05rem; line-height: 1.55; }
 .storage-message { margin: 0 0 1.5rem; padding: 0.85rem 1rem; border: 1px solid var(--coral); border-radius: 0.5rem; background: #fff0ed; color: #713b37; }
 
 .notification-settings { margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -97,7 +100,7 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .dialog-heading h2 { margin-bottom: 0; }
 .icon-button { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--sand); color: var(--ink); font: inherit; line-height: 1; cursor: pointer; }
 .pill-dialog label { margin: 1rem 0 0.35rem; display: block; font-size: 0.78em; font-weight: 700; }
-.pill-dialog input { width: 100%; min-height: 3rem; padding: 0.6rem 0.75rem; border: 1px solid #b9afa3; border-radius: 0.45rem; background: white; color: var(--ink); font: inherit; font-size: 0.8em; }
+.pill-dialog input { width: 100%; min-height: 3.25rem; padding: 0.65rem 0.75rem; border: 1px solid #b9afa3; border-radius: 0.45rem; background: white; color: var(--ink); font: inherit; font-size: 1rem; }
 .pill-dialog input:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-color: transparent; }
 .pill-dialog input::placeholder { color: #81766f; }
 .field-hint { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.65em; }
@@ -125,7 +128,7 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .dose-record-actions .button { min-height: 2.5rem; margin-top: 0; padding-inline: 0.75rem; font-size: 0.7em; }
 .history-no-records { margin: 0; padding: 1.25rem; color: var(--muted); }
 .history-icon { background: var(--rose); color: white; }
-.button { min-height: 3rem; margin-top: 1rem; padding: 0.65rem 1rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0.5rem; font: inherit; font-size: 0.8em; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button { min-height: 3rem; margin-top: 1rem; padding: 0.65rem 1rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0.5rem; font: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; }
 .button-secondary { background: var(--clay); color: white; }
 .button:hover { filter: brightness(0.94); }
 .button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
@@ -134,7 +137,10 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 
 @media (max-width: 600px) {
   .site-header { min-height: 4rem; }
-  .site-header nav { gap: 0.75rem; }
+  .site-header nav { gap: 0.5rem; }
+  .site-header nav a { min-height: 3rem; }
+  .pill-card-actions .card-action-button, .dose-record-actions .button { min-height: 3rem; font-size: 0.95rem; }
+  .pill-card-actions .text-link { min-height: 3rem; display: inline-flex; align-items: center; font-size: 0.95rem; }
   .notification-settings { align-items: flex-start; flex-direction: column; }
   .history-pill-summary { align-items: flex-start; flex-direction: column; }
   .text-link { flex: auto; }
