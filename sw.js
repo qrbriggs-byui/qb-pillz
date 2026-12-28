@@ -4,6 +4,8 @@ const APP_ASSETS = [
   './',
   './index.html',
   './history.html',
+  './privacy.html',
+  './terms.html',
   './styles.css',
   './db.js',
   './notification-utils.js',
