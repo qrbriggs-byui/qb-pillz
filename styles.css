@@ -70,8 +70,8 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .empty-state p { margin-bottom: 0.5rem; color: var(--muted); }
 .empty-mark, .history-icon { width: 3rem; height: 3rem; margin-bottom: 1rem; display: grid; place-items: center; border-radius: 50%; background: var(--sand); color: var(--ink); font-size: 1.7rem; font-weight: 400; }
 .button-primary { background: var(--rose); color: #321e22; }
-.button-quiet { background: var(--sand); color: var(--ink); }
-.button-danger { background: #f5c1bd; color: #622d2b; }
+.button-quiet { background: var(--sand); color: #29231f; }
+.button-danger { background: #f5c1bd; color: #4a1e1c; }
 .intro > .button { margin-top: 1.5rem; }
 .add-pill-section { min-height: 6rem; margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 1rem 3rem rgb(53 47 44 / 5%); }
 .add-pill-copy h2 { margin-bottom: 0.35rem; }
@@ -140,7 +140,7 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
 .dose-record span { color: var(--muted); font-size: 0.75em; }
 .dose-record time { font-weight: 700; }
 .dose-record-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.dose-record-actions .button { min-height: 2.5rem; margin-top: 0; padding-inline: 0.75rem; font-size: 0.7em; }
+.dose-record-actions .button { min-height: 3rem; margin-top: 0; padding-inline: 0.85rem; gap: 0.4rem; font-size: 1rem; }
 .history-no-records { margin: 0; padding: 1.25rem; color: var(--muted); }
 .history-icon { background: var(--rose); color: white; }
 .button { min-height: 3rem; margin-top: 1rem; padding: 0.65rem 1rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0.5rem; font: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; }
@@ -159,7 +159,7 @@ h2 { margin-bottom: 0.5rem; font-size: 1.25em; line-height: 1.2; }
   .pill-card-actions .record-dose-button { width: 100%; min-height: 3.75rem; }
   .pill-card-edit, .pill-card-delete { min-width: 5rem; min-height: 3rem; }
   .pill-card-actions .history-button { min-height: 3.25rem; font-size: 0.95rem; }
-  .dose-record-actions .button { min-height: 3rem; font-size: 0.95rem; }
+  .dose-record-actions .button { min-height: 3.25rem; font-size: 1rem; }
   .notification-settings { align-items: flex-start; flex-direction: column; }
   .add-pill-section { align-items: flex-start; flex-direction: column; }
   .history-pill-summary { align-items: flex-start; flex-direction: column; }

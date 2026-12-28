@@ -57,13 +57,13 @@ function renderHistory(pill, doses) {
     const editButton = document.createElement('button');
     editButton.className = 'button button-quiet';
     editButton.type = 'button';
-    editButton.textContent = 'Edit';
+    editButton.innerHTML = '<span aria-hidden="true">✎</span><span>Edit</span>';
     editButton.dataset.doseAction = 'edit';
     editButton.dataset.doseId = dose.id;
     const deleteButton = document.createElement('button');
     deleteButton.className = 'button button-danger';
     deleteButton.type = 'button';
-    deleteButton.textContent = 'Delete';
+    deleteButton.innerHTML = '<span aria-hidden="true">⌫</span><span>Delete</span>';
     deleteButton.dataset.doseAction = 'delete';
     deleteButton.dataset.doseId = dose.id;
     actions.append(editButton, deleteButton);
