@@ -20,20 +20,22 @@
     <script src="pwa.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Pill Tracker home">Pill Tracker</a>
-      <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-      </nav>
-    </header>
-
     <main class="page-shell">
       <p id="storage-message" class="storage-message" role="status" aria-live="polite" hidden></p>
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow">Your daily routine</p>
         <h1 id="page-title">Pill tracker</h1>
         <p class="intro-copy">Keep your pill schedule and dose history in one place.</p>
-        <button id="add-pill-button" class="button button-primary" type="button">Add New Pill</button>
+      </section>
+
+      <section id="pill-list" class="pill-list" aria-label="Tracked pills" hidden></section>
+
+      <section id="add-pill-section" class="add-pill-section" aria-labelledby="add-pill-title" hidden>
+        <div class="add-pill-copy">
+          <h2 id="add-pill-title">Add another pill</h2>
+          <p>Track another pill’s dosage and schedule.</p>
+        </div>
+        <button id="add-pill-button" class="button button-primary add-pill-bottom" type="button" hidden>Add New Pill</button>
       </section>
 
       <section class="notification-settings panel" aria-labelledby="notification-settings-title">
@@ -44,8 +46,6 @@
         <button id="notification-toggle" class="button button-quiet" type="button" disabled>Enable notifications</button>
       </section>
 
-      <section id="pill-list" class="pill-list" aria-label="Tracked pills" hidden></section>
-
       <section id="empty-state" class="panel empty-state" aria-labelledby="empty-title">
         <div class="empty-mark" aria-hidden="true">+</div>
         <h2 id="empty-title">Your list is ready</h2>
@@ -54,7 +54,7 @@
         <button id="empty-add-pill-button" class="button button-primary" type="button">Add your first pill</button>
       </section>
 
-    </main>
+    </main> 
 
     <dialog id="pill-dialog" class="pill-dialog" aria-labelledby="dialog-title">
       <form id="pill-form">

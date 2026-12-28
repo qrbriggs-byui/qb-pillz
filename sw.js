@@ -65,7 +65,9 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(event.request);
+        // Revalidate navigations with the server so HTML updates are not hidden
+        // by the browser's HTTP cache. Keep the cached copy as an offline fallback.
+        const response = await fetch(new Request(event.request, { cache: 'no-cache' }));
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(event.request, response.clone());

@@ -1,5 +1,6 @@
 const storageMessage = document.querySelector('#storage-message');
 const addPillButton = document.querySelector('#add-pill-button');
+const addPillSection = document.querySelector('#add-pill-section');
 const emptyAddPillButton = document.querySelector('#empty-add-pill-button');
 const pillDialog = document.querySelector('#pill-dialog');
 const pillForm = document.querySelector('#pill-form');
@@ -103,6 +104,7 @@ function renderPills(pills, dosesByPill) {
   emptyState.hidden = pills.length > 0;
   pillList.hidden = pills.length === 0;
   addPillButton.hidden = pills.length === 0;
+  addPillSection.hidden = pills.length === 0;
 
   for (const pill of pills) {
     const card = document.createElement('article');
@@ -150,16 +152,17 @@ function renderPills(pills, dosesByPill) {
       lastDose.textContent = `Last taken: ${formatLocalDateTime(dueInfo.latestDose.takenAt)}`;
       if (dueInfo.dueAt !== null) {
         const state = dueState(dueInfo.dueAt);
+        doseSummary.classList.add(state.className);
         const nextDose = document.createElement('p');
         nextDose.className = `next-dose ${state.className}`;
-        nextDose.textContent = `${formatLocalDateTime(dueInfo.dueAt)} · ${state.label}`;
+        nextDose.textContent = `${state.label}: ${formatLocalDateTime(dueInfo.dueAt)}`;
         const nextLabel = document.createElement('span');
         nextLabel.className = 'next-dose-label';
         nextLabel.textContent = 'Next dose';
         doseSummary.append(nextLabel, nextDose, lastDose);
       } else {
         const noDue = document.createElement('p');
-        noDue.className = 'next-dose due-none';
+        noDue.className = 'next-dose';
         noDue.textContent = 'Next dose: unavailable';
         doseSummary.append(lastDose, noDue);
       }
@@ -168,7 +171,7 @@ function renderPills(pills, dosesByPill) {
       noDose.className = 'dose-time';
       noDose.textContent = 'No dose recorded yet';
       const noDue = document.createElement('p');
-      noDue.className = 'next-dose due-none';
+      noDue.className = 'next-dose';
       noDue.textContent = 'Next dose: not scheduled';
       doseSummary.append(noDose, noDue);
     }
@@ -187,7 +190,7 @@ function renderPills(pills, dosesByPill) {
     const historyLink = document.createElement('a');
     historyLink.className = 'button button-secondary history-button';
     historyLink.href = `history.html?pillId=${encodeURIComponent(pill.id)}`;
-    historyLink.innerHTML = '<span aria-hidden="true"> ◷ </span><span>Dose history</span>';
+    historyLink.innerHTML = '<span aria-hidden="true">◷&nbsp;</span><span>Dose history</span>';
     actions.append(historyLink);
     card.append(header, doseSummary, actions);
     pillList.append(card);
